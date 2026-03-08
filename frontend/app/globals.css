@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 29% 97%;
+    --foreground: 222 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 10%;
+    --primary: 218 53% 14%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 216 32% 94%;
+    --secondary-foreground: 220 26% 17%;
+    --muted: 214 21% 92%;
+    --muted-foreground: 220 11% 42%;
+    --accent: 216 45% 94%;
+    --accent-foreground: 220 26% 17%;
+    --border: 214 19% 86%;
+    --input: 214 19% 86%;
+    --ring: 218 53% 14%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-[family-name:var(--font-sans)] text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at 2% 0%, rgba(147, 197, 253, 0.2), transparent 25%),
+      radial-gradient(circle at 100% 100%, rgba(186, 230, 253, 0.2), transparent 20%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight text-balance;
+  }
+
+  h1 {
+    @apply text-3xl font-semibold;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold;
+  }
+
+  h3 {
+    @apply text-lg font-semibold;
+  }
+
+  a {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+
+  table {
+    @apply w-full border-collapse;
+  }
+
+  th,
+  td {
+    @apply border-b border-border px-3 py-2 text-left text-sm;
+  }
+
+  th {
+    @apply text-xs font-semibold uppercase tracking-wide text-muted-foreground;
+  }
+
+  button {
+    @apply inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  input[type='file'] {
+    @apply mb-3 block text-sm;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm;
+  }
+
+  .upload-grid {
+    @apply grid gap-4 lg:grid-cols-[1.3fr_1fr];
+  }
+
+  .upload-main {
+    @apply min-h-full;
+  }
+
+  .upload-side .card {
+    @apply mb-4;
+  }
+
+  .actions-row {
+    @apply mb-2 flex flex-wrap gap-2;
+  }
+
+  .panel {
+    @apply mt-3 rounded-lg border border-border bg-muted/35 p-3;
+  }
+
+  .clean-list {
+    @apply mt-2 list-disc space-y-1 pl-5;
+  }
+
+  .danger-btn {
+    @apply bg-red-700 text-white hover:bg-red-800;
+  }
+
+  .danger-btn:disabled {
+    @apply opacity-70;
+  }
+
+  .no-margin {
+    @apply m-0;
+  }
+
+  .dashboard-shell {
+    @apply grid gap-4 lg:grid-cols-[240px_1fr];
+  }
+
+  .dashboard-content {
+    @apply min-w-0;
+  }
+
+  .muted {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .status-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-2 text-sm font-semibold;
+  }
+
+  .status-chip.ok {
+    @apply border-emerald-300 bg-emerald-100 text-emerald-800;
+  }
+
+  .status-chip.down {
+    @apply border-red-300 bg-red-100 text-red-700;
+  }
+
+  .status-dot {
+    @apply size-2.5 rounded-full bg-current;
+  }
+
+  .tab-btn {
+    @apply w-full text-left;
+  }
+
+  .tab-btn.active {
+    @apply text-primary;
+  }
+
+  .chart-wrap {
+    @apply grid gap-2.5;
+  }
+
+  .chart-vertical {
+    @apply grid grid-cols-4 items-end gap-2.5 md:grid-cols-8 xl:grid-cols-12;
+  }
+
+  .chart-col {
+    @apply flex flex-col items-center gap-1.5;
+  }
+
+  .chart-col-bg {
+    @apply flex h-36 w-full max-w-10 items-end overflow-hidden rounded-lg bg-secondary;
+  }
+
+  .chart-col-bar {
+    @apply w-full rounded-t-lg bg-gradient-to-t from-sky-700 to-sky-400;
+  }
+
+  .chart-row {
+    @apply grid grid-cols-[90px_1fr_90px] items-center gap-2.5;
+  }
+
+  .chart-label,
+  .chart-value {
+    @apply text-xs text-muted-foreground;
+  }
+
+  .chart-bar-bg {
+    @apply h-3.5 overflow-hidden rounded-full bg-secondary;
+  }
+
+  .chart-bar {
+    @apply h-full rounded-full bg-gradient-to-r from-sky-700 to-sky-400;
+  }
+
+  .tickets-header {
+    @apply mb-2.5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center;
+  }
+
+  .filter-box {
+    @apply flex items-center gap-2 text-sm text-muted-foreground;
+  }
+
+  .filter-box select,
+  .product-filter-input,
+  .threshold-input,
+  .subject-input {
+    @apply rounded-md border border-input bg-background px-3 py-2 text-sm outline-none transition focus:border-primary/40 focus:ring-2 focus:ring-primary/20;
+  }
+
+  .product-header-cell {
+    @apply flex flex-col items-start gap-2;
+  }
+
+  .sort-btn {
+    @apply rounded-none bg-transparent p-0 text-sm text-foreground hover:text-primary;
+  }
+
+  .product-filter-input {
+    @apply min-w-64;
+  }
+
+  .product-name-link {
+    @apply font-semibold text-primary no-underline hover:underline;
+  }
+
+  .threshold-input {
+    @apply w-28;
+  }
+
+  .subject-input {
+    @apply w-full rounded-full;
+  }
+
+  .product-detail-card {
+    @apply bg-muted/35;
+  }
+
+  .product-detail-name {
+    @apply mb-3 text-2xl font-semibold;
+  }
+
+  .product-detail-metrics {
+    @apply grid gap-3 md:grid-cols-3;
+  }
+
+  .product-metric {
+    @apply flex flex-col gap-1 py-1.5;
+  }
+
+  .product-metric-label {
+    @apply text-xs uppercase tracking-wide text-muted-foreground;
+  }
+
+  .product-metric-value {
+    @apply text-2xl font-semibold leading-none;
+  }
+
+  .price-chart-wrap {
+    @apply mt-2.5 overflow-x-auto;
+  }
+
+  .price-chart {
+    @apply h-auto min-w-[760px] w-full;
+  }
+
+  .price-axis {
+    stroke: #cbd5e1;
+    stroke-width: 1;
+  }
+
+  .price-grid {
+    stroke: #e2e8f0;
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .price-line {
+    fill: none;
+    stroke: #1d4ed8;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .price-area {
+    fill: #3b82f6;
+    fill-opacity: 0.09;
+  }
+
+  .price-dot {
+    fill: #1d4ed8;
+    stroke: #ffffff;
+    stroke-width: 2;
+  }
+
+  .price-x-label,
+  .price-y-tick {
+    fill: #64748b;
+    font-size: 11px;
+  }
+
+  .price-y-label {
+    fill: #334155;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .error {
+    @apply text-red-700;
+  }
+
+  .success {
+    @apply text-emerald-700;
+  }
+
+  .score-good {
+    @apply font-semibold text-emerald-700;
+  }
+
+  .score-bad {
+    @apply font-semibold text-red-700;
+  }
+
+  .score-btn {
+    @apply bg-transparent p-0;
+    font: inherit;
+  }
+
+  .score-detail-cell {
+    @apply bg-muted/35 text-sm;
+  }
+}

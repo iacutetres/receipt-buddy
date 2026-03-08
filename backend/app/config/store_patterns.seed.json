@@ -1,0 +1,22 @@
+[
+  {
+    "store_name": "Mercadona",
+    "start_marker": "Descripción P. Unit Importe",
+    "end_marker": "TOTAL (€)"
+  },
+  {
+    "store_name": "Carrefour",
+    "start_marker": "**************************************",
+    "end_marker": "=========================================="
+  },
+  {
+    "store_name": "Consum",
+    "start_marker": "CANT",
+    "end_marker": "Total factura"
+  },
+  {
+    "store_name": "Lidl",
+    "start_marker": "EUR",
+    "end_marker": "TOTAL"
+  }
+]
